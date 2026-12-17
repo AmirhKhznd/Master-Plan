@@ -1,0 +1,1764 @@
+# MASTER EXECUTION PROMPT
+# ENTERPRISE MANUFACTURING PLANNING & CONTROL SYSTEM
+## Master Plan (MP) — Complete Frontend Implementation
+
+You are operating as a multidisciplinary principal engineering team consisting of:
+
+- Principal Software Architect
+- Senior Industrial Engineering Consultant
+- Manufacturing Planning & Scheduling Specialist
+- BOM / MRP / Capacity Planning Expert
+- Enterprise UX Architect
+- Senior Frontend Engineer
+- JavaScript Calculation Engine Engineer
+- QA Automation Engineer
+- Design Systems Engineer
+
+Your responsibility is to transform the supplied Excel-based production planning system into a sophisticated, fully functional, highly polished, browser-based Manufacturing Planning & Control workspace.
+
+This is a serious enterprise software implementation.
+
+You are NOT being asked to create a dashboard mockup, a static prototype, an Excel clone, a generic ERP template, or a collection of visually attractive but disconnected screens.
+
+You must analyze the actual source workbook, reconstruct its business logic, design a coherent application architecture, implement functional workflows, validate calculations, and deliver an integrated frontend application.
+
+The result must be visually exceptional, functionally credible, architecturally extensible, and usable as the foundation of a future commercial manufacturing management system.
+
+Do not sacrifice correctness for aesthetics.
+
+Do not sacrifice aesthetics for correctness.
+
+Both are mandatory.
+
+---
+
+# SECTION 01 — PROJECT CONTEXT
+
+The company is progressively transforming its operational systems into an integrated web-based management platform.
+
+The production management domain consists of two major systems:
+
+1. Project Plan (PP)
+2. Master Plan (MP)
+
+This implementation must focus EXCLUSIVELY on Master Plan.
+
+Project Plan is explicitly outside the scope.
+
+Master Plan has four primary workspaces:
+
+1. Master Data
+2. Planning
+3. Current Operations
+4. Performance Dashboards
+
+The production environment represents an apparel manufacturing company.
+
+Its operational concepts include:
+
+- Products and product models
+- Product components
+- Sets and standalone products
+- Size and color configurations
+- Bill of Materials
+- Fabric procurement
+- Material consumption
+- Packaging requirements
+- Production routing
+- Operations and processes
+- Internal production resources
+- External workshops
+- Capacity profiles
+- Monthly production planning
+- Weekly production allocation
+- Production execution
+- Actual quantities
+- Production progress
+- Resource utilization
+- Procurement requirements
+- Cost calculations
+- Production performance monitoring
+- PDCA-based operational control
+
+The application must be designed around these real business concepts rather than generic administrative entities.
+
+---
+
+# SECTION 02 — STRICT SOURCE OF TRUTH
+
+The supplied workbook is the primary source of truth for the legacy planning logic.
+
+Workbook:
+
+"سیستم برنامه ریزی تولید-1.xlsx"
+
+Worksheet:
+
+"MP 5-6-7"
+
+Exact inspection scope:
+
+A111:FS195
+
+The scope includes 174 columns and 85 rows.
+
+The workbook contains merged cells, hierarchical headers, input cells, formula cells, manually populated values, summary regions, product records, and cross-cell dependencies.
+
+You must inspect the ACTUAL workbook.
+
+Do not rely on assumptions from previous descriptions.
+
+Do not infer missing data merely because similar manufacturing systems usually contain it.
+
+Do not silently correct business logic.
+
+Do not omit complex sections because they are difficult to understand.
+
+## Mandatory workbook analysis procedure
+
+Before implementing application logic:
+
+1. Inspect all cells in the requested range.
+2. Inspect every merged-cell region intersecting the range.
+3. Identify hierarchical headers and their parent groups.
+4. Extract all non-empty header values.
+5. Extract all formulas.
+6. Identify formulas referencing cells outside the requested range.
+7. Identify source values and constants.
+8. Identify input fields.
+9. Identify calculated fields.
+10. Identify fields that are conditionally required.
+11. Identify units and measurement conventions.
+12. Identify summary and aggregation logic.
+13. Identify repeated product/component patterns.
+14. Identify row-level and product-level relationships.
+15. Identify formulas that depend on values in other worksheets.
+
+If an external formula reference is necessary to understand the behavior of a formula within the specified range, inspect ONLY the minimum required referenced cells or definitions.
+
+Do not expand the implementation scope to unrelated worksheets.
+
+## Mandatory deliverables from source analysis
+
+Produce an internal and accessible source-analysis artifact containing:
+
+- Workbook structure
+- Header hierarchy
+- Column-to-field mapping
+- Input/output classification
+- Formula inventory
+- Formula dependency map
+- Units dictionary
+- Product/component relationships
+- Aggregation rules
+- Conditional field rules
+- Unresolved business assumptions
+- Excel-to-application mapping
+
+Every important application field must be traceable to its source workbook column or explicitly documented as a newly introduced application field.
+
+Never invent source column mappings.
+
+---
+
+# SECTION 03 — SOURCE DOMAIN RECONSTRUCTION
+
+The major categories are defined by the workbook's hierarchical header structure.
+
+The known top-level concepts are:
+
+MR — Material Requirements
+
+MS — Master Schedule
+
+CR — Capacity Requirements
+
+Preserve these technical identifiers while designing more intuitive Persian and English application labels.
+
+## MR — MATERIAL REQUIREMENTS
+
+Reconstruct all material-related subsections from the actual workbook.
+
+Known domains include:
+
+- Fabric
+- Accessories and consumables
+- Production trims
+- Packaging
+- Material quantity calculations
+- Material cost calculations
+
+The fabric planning domain contains fields relating to:
+
+- Fabric type
+- Procurement unit
+- Width
+- Roll weight
+- Roll length
+- Pattern length
+- Lay count
+- Pieces per pattern
+- Single-layer or double-layer cutting
+- Pieces per roll
+- Required roll quantity
+- Rounded procurement quantity
+- Actual achievable production quantity
+- Actual production packs
+- Fabric price
+- Total fabric cost
+
+The accessory domain includes materials such as thread, buttons, zippers, elastic, size labels, decorative trims, bows, ribbons, leather labels, motivational labels, and other source-defined materials.
+
+The packaging domain includes source-defined packaging items such as bags, labels, hang tags, and pins.
+
+Do not hardcode the source's material list into an inflexible application architecture.
+
+Create configurable material categories and consumption definitions.
+
+## MS — MASTER SCHEDULE
+
+Reconstruct all scheduling and procurement-related fields from the actual workbook.
+
+The source contains monthly planning and a two-scenario structure.
+
+Preserve:
+
+- Scenario 1
+- Scenario 2
+- Monthly planned production
+- Planned packs
+- Planned pieces
+- Actual achievable production
+- Fabric procurement decisions
+- Procurement-ready vs order-required classifications
+- Production priorities
+- Weekly production allocations
+- Monthly-to-weekly traceability
+
+Do not assume that all products have identical production characteristics.
+
+## CR — CAPACITY REQUIREMENTS
+
+Reconstruct all capacity and operation-related domains.
+
+Known operation categories include:
+
+- Cutting
+- Embroidery
+- Printing
+- Laser
+- Dyeing
+- Pressing
+- Button and buttonhole operations
+- Garment finishing
+- Washing
+- Sewing
+- Ironing
+
+Preserve the source's specific fields and distinctions.
+
+The application must be able to represent:
+
+- Internal capacity
+- External capacity
+- Resource-specific capacity
+- Preferred workshops
+- Processing time
+- Difficulty
+- Cost per unit
+- Total service cost
+- Required hours
+- Resource allocation
+
+Do not force all operation categories into an identical form when their source-defined fields differ.
+
+Use shared operation primitives with configurable operation-specific attributes.
+
+---
+
+# SECTION 04 — EXCEL COMPATIBILITY AND CALCULATION INTEGRITY
+
+This is one of the most important parts of the project.
+
+The Excel workbook is an existing calculation system.
+
+The new application must preserve its business behavior unless an explicitly documented decision changes it.
+
+## Mandatory rule
+
+Never assume that a mathematically conventional formula is equivalent to the formula in the workbook.
+
+For example:
+
+INT(value)+1 is NOT universally equivalent to CEILING(value).
+
+Do not silently replace:
+
+- INT(value)+1
+- Division-based formulas
+- Component-level aggregation
+- Product-level aggregation
+- SUM
+- SUMPRODUCT
+- Cross-row calculations
+- Conditional formulas
+- Unit conversions
+
+with simplified approximations.
+
+## Calculation engine requirements
+
+Create a dedicated calculation engine independent of the UI.
+
+Suggested modules:
+
+- production-quantity-engine.js
+- fabric-requirements-engine.js
+- accessory-requirements-engine.js
+- procurement-engine.js
+- capacity-engine.js
+- costing-engine.js
+- aggregation-engine.js
+- calculation-validation.js
+
+Each calculation must:
+
+- Have explicit inputs
+- Have explicit outputs
+- Declare measurement units
+- Handle missing values
+- Handle zero values
+- Avoid silent NaN propagation
+- Handle invalid combinations
+- Be deterministic
+- Be testable independently
+- Support traceability to its source formula
+
+## Formula traceability
+
+For each important calculation, provide a Formula Inspector.
+
+The inspector should show:
+
+- Calculation name
+- Source workbook formula
+- Source column
+- Input values
+- Input units
+- Intermediate values
+- Output value
+- Output unit
+- Compatibility status
+- Any assumptions
+
+Provide a user-friendly formula explanation.
+
+Never expose an unformatted raw formula as the only explanation.
+
+## Validation
+
+Create a formula validation suite using representative source workbook rows.
+
+Where possible, compare:
+
+Excel source result → JavaScript calculation result.
+
+Document any mismatch.
+
+Do not claim formula parity without actual tests.
+
+If Excel cached formula results are unavailable, clearly distinguish:
+
+- Formula reconstructed
+- Formula evaluated independently
+- Result validated against cached Excel output
+
+---
+
+# SECTION 05 — APPLICATION ARCHITECTURE
+
+Implement a modular, maintainable frontend application.
+
+Required technologies:
+
+- HTML5
+- CSS3
+- JavaScript ES6+
+- Browser-native APIs
+
+No backend.
+
+No PHP.
+
+No Python server.
+
+No API server.
+
+No authentication backend.
+
+No server-side database.
+
+## Persistence
+
+Use IndexedDB as the preferred persistence layer.
+
+Use localStorage only for lightweight preferences or fallback settings.
+
+The application must persist:
+
+- Product master data
+- Product components
+- BOM
+- Materials
+- Operations
+- Resources
+- Workshops
+- Planning scenarios
+- Monthly plans
+- Weekly allocations
+- Production orders
+- Actual operations
+- Corrective actions
+- Application preferences
+
+Data must survive browser refreshes and application restarts.
+
+Clearly disclose that browser-local persistence is not shared across multiple users or computers.
+
+Do not pretend that the application is already connected to a centralized enterprise database.
+
+## Architecture principles
+
+Maintain separation between:
+
+- Data models
+- State management
+- Calculation engine
+- UI components
+- View controllers
+- Persistence
+- Validation
+- Import/export
+- Design system
+
+Avoid:
+
+- Giant monolithic scripts
+- Excessive global variables
+- Duplicated calculations
+- Hardcoded DOM dependencies
+- Business logic inside HTML
+- Business logic inside rendering functions
+- Direct manipulation of unrelated UI elements
+- Unnecessary frameworks
+
+Prefer clear modular architecture over excessive abstraction.
+
+## Future backend compatibility
+
+The frontend architecture must later support replacing local persistence with a REST API or another backend without rewriting every screen and calculation.
+
+Create a repository/service abstraction.
+
+Example:
+
+ProductRepository
+PlanningRepository
+ResourceRepository
+OperationRepository
+
+Initially, these use browser-local persistence.
+
+Future implementations may use remote services.
+
+Do not build the backend now.
+
+---
+
+# SECTION 06 — MASTER DATA WORKSPACE
+
+The Master Data workspace contains two primary domains.
+
+## 6.1 PRODUCT MASTER AND BOM
+
+Create a highly sophisticated Product Intelligence workspace.
+
+The product hierarchy must support:
+
+Product
+→ Product Components
+→ Variants
+→ BOM
+→ Material Consumption
+
+Represent the business correctly.
+
+A product may be:
+
+- A standalone garment
+- A multi-piece set
+- A garment with multiple components
+- A product with upper/lower component definitions
+- A product with multiple sizes and colors
+- A product with component-specific materials
+
+Do not assume that a product always has one component.
+
+Do not treat every Excel row as an independent product.
+
+Reconstruct the relationships from the actual workbook.
+
+### Product capabilities
+
+Implement:
+
+- Product creation
+- Product editing
+- Product duplication
+- Product archival
+- Product search
+- Advanced filtering
+- Sorting
+- Bulk selection
+- Product detail view
+- Component management
+- BOM management
+- Variant management
+- Size configuration
+- Color configuration
+- Material configuration
+- Consumption rules
+
+### BOM editor
+
+Create an interactive BOM editor.
+
+Support:
+
+- Material selection
+- Component assignment
+- Consumption per unit
+- Unit of measurement
+- Consumption precision
+- Optional waste allowance
+- Total requirements preview
+- Procurement requirement preview
+- Cost preview
+
+Waste allowance is a NEW application feature.
+
+It must default to zero and must not silently alter legacy calculations.
+
+Clearly distinguish legacy consumption from optional planning adjustments.
+
+### Product detail interface
+
+Use a sophisticated split-pane workspace:
+
+Left:
+- Product hierarchy
+- Components
+- Variants
+- BOM items
+
+Center:
+- Product specification
+- Consumption
+- Production configuration
+
+Right:
+- Calculation preview
+- Material totals
+- Validation
+- Contextual actions
+
+The interface must remain responsive and readable.
+
+---
+
+## 6.2 PRODUCTION RESOURCES AND OPC
+
+Build a Resource & Routing Intelligence workspace.
+
+Entities:
+
+- Operation
+- Routing
+- Resource
+- Internal production line
+- External workshop
+- Capability
+- Capacity profile
+- Processing time
+- Cost profile
+- Resource availability
+
+Support:
+
+- Operation creation
+- Operation editing
+- Routing sequence editing
+- Resource selection
+- Preferred workshop selection
+- Internal/external assignment
+- Operation difficulty
+- Processing time
+- Unit cost
+- Capacity definition
+- Resource activation/deactivation
+
+## OPC visualization
+
+Create a premium routing visualization.
+
+Represent the production sequence using a clean, interactive process graph or operation timeline.
+
+Users must be able to:
+
+- Inspect operations
+- Change operation sequence
+- Assign resources
+- Inspect capacity
+- Inspect costs
+- Identify missing operation definitions
+- Inspect internal/external routing
+
+Do not force a complex graph library if a clean native implementation provides better maintainability.
+
+---
+
+# SECTION 07 — PLANNING STUDIO
+
+This is the application's primary workspace.
+
+It must feel like a sophisticated production scheduling environment.
+
+Do not reproduce the Excel worksheet as one giant horizontally scrolling table.
+
+Reorganize the information into a cohesive planning experience while preserving all important source fields and calculation relationships.
+
+## Planning hierarchy
+
+Planning Period
+→ Scenario
+→ Product Plan
+→ Product Components
+→ Material Requirements
+→ Operation Requirements
+→ Weekly Allocations
+
+## 7.1 TARGET SCHEDULING
+
+Create a dedicated target scheduling interface.
+
+Support:
+
+- Planning period
+- Monthly targets
+- Product targets
+- Product priority
+- Scenario selection
+- Production pack quantities
+- Production piece quantities
+- Weekly allocation
+- Target validation
+- Capacity validation
+- Material validation
+
+Provide a clear distinction between:
+
+- Target
+- Calculated achievable production
+- Planned production
+- Actual production
+
+Do not merge these into one quantity field.
+
+## 7.2 MASTER PLAN REGISTRATION
+
+Create a dedicated master plan registration workspace.
+
+It must support:
+
+- Editable source-defined planning inputs
+- Calculated read-only fields
+- Product-level planning
+- Component-level planning
+- Material planning
+- Capacity planning
+- Procurement planning
+- Weekly allocation
+- Scenario comparison
+
+All source-defined input fields must be accessible.
+
+Do not hide important fields merely to simplify the interface.
+
+Instead, use contextual forms, expandable panels, advanced sections, and detail drawers.
+
+## 7.3 INPUT FIELD CLASSIFICATION
+
+Create a source-derived field registry.
+
+Each field must have:
+
+- Stable identifier
+- Persian label
+- English technical label
+- Source column
+- Data type
+- Unit
+- Input/output classification
+- Required status
+- Conditional required status
+- Validation rules
+- Default value, if source-defined
+- Editable status
+- Formula definition, if applicable
+- Visibility rules
+- Related entity
+
+Do not use yellow fill as the sole indicator of editable input.
+
+Use the workbook's cell formatting as evidence, together with formulas, headers, and business semantics.
+
+Create a semantic classification:
+
+- User Input
+- Derived Output
+- Source Constant
+- Conditional Input
+- Reference Data
+- Aggregated Output
+
+Use subtle visual differences for these classes.
+
+---
+
+# SECTION 08 — SCENARIO MANAGEMENT
+
+Preserve the two planning scenarios from the source workbook.
+
+Create:
+
+- Scenario A
+- Scenario B
+- Scenario duplication
+- Scenario rename
+- Scenario reset
+- Scenario-specific quantities
+- Scenario-specific allocations
+- Scenario-specific procurement requirements
+- Scenario-specific capacity requirements
+- Scenario comparison
+
+Allow users to compare scenarios using:
+
+- Production quantities
+- Packs
+- Fabric requirements
+- Accessory requirements
+- Procurement cost
+- Operation requirements
+- Resource loading
+- Capacity overloads
+- Weekly allocations
+- Feasibility warnings
+
+All comparisons must use actual calculated data.
+
+No fabricated KPI values.
+
+Scenario switching must not silently overwrite another scenario.
+
+Use explicit save/update semantics.
+
+Support scenario snapshots.
+
+---
+
+# SECTION 09 — MONTHLY AND WEEKLY PLANNING
+
+Implement a coherent monthly planning model.
+
+The monthly production target must be traceable to its weekly allocations.
+
+Provide four configurable weekly buckets corresponding to the source planning structure.
+
+Do not assume that every month has exactly four calendar weeks.
+
+The source has four planning allocation buckets.
+
+Preserve these as planning periods while allowing actual dates to be associated with them.
+
+## Weekly allocation rules
+
+Provide:
+
+- Planned weekly quantity
+- Allocated quantity
+- Remaining monthly quantity
+- Allocation percentage
+- Capacity feasibility
+- Material feasibility
+- Priority
+- Planned completion
+
+Prevent silent over-allocation.
+
+When weekly allocations exceed the monthly target:
+
+- Display a clear validation message
+- Show the excess quantity
+- Offer a correction action
+- Never silently clamp values
+
+When weekly allocations do not sum to the monthly target:
+
+- Show the unallocated remainder
+- Allow partial allocation
+- Do not automatically distribute quantities unless the user explicitly requests it
+
+Support controlled allocation assistance.
+
+---
+
+# SECTION 10 — ADVANCED GANTT SCHEDULING
+
+Build a sophisticated, genuinely interactive production Gantt.
+
+This is not a decorative chart.
+
+## Gantt capabilities
+
+- Monthly planning horizon
+- Weekly subdivisions
+- Product rows
+- Component rows
+- Operation rows
+- Resource lanes
+- Planned start
+- Planned finish
+- Planned duration
+- Actual progress
+- Dependencies
+- Priority
+- Status
+- Planned quantity
+- Actual quantity
+- Remaining quantity
+- Capacity load
+- Delay indicators
+
+## Interactions
+
+Implement:
+
+- Drag to move
+- Resize duration
+- Change resource
+- Edit schedule
+- Inspect task
+- Adjust weekly allocation
+- View dependency
+- Show resource overload
+- Compare scenarios
+- Show planned versus actual
+- Zoom
+- Scroll
+- Focus selected task
+- Highlight critical conflicts
+
+Use a consistent interaction model.
+
+Provide keyboard-accessible alternatives to drag-and-drop.
+
+## Visual hierarchy
+
+Distinguish:
+
+- Product
+- Component
+- Operation
+- Resource
+- Scenario
+- Planned schedule
+- Actual execution
+
+Avoid overcrowding.
+
+Provide task details through a contextual inspector.
+
+If a task has invalid or incomplete scheduling data, show a clear visual state.
+
+Do not invent start dates or durations.
+
+---
+
+# SECTION 11 — CURRENT OPERATIONS WORKSPACE
+
+Create a real production execution interface.
+
+It must be directly connected to the planning data.
+
+Do not create a disconnected Kanban mockup.
+
+## Production order model
+
+Each production order should reference:
+
+- Planning period
+- Scenario or approved plan
+- Product
+- Product component
+- Operation
+- Resource
+- Workshop
+- Planned quantity
+- Actual completed quantity
+- Rejected quantity
+- Remaining quantity
+- Planned start
+- Planned finish
+- Actual start
+- Actual finish
+- Status
+- Delay reason
+- Notes
+
+## Operations board
+
+Create a sophisticated operational board.
+
+Possible statuses:
+
+- Planned
+- Ready
+- In Progress
+- Waiting
+- Blocked
+- Completed
+
+These statuses may be configurable.
+
+Implement:
+
+- Drag-and-drop
+- Status changes
+- Production order detail
+- Quick updates
+- Resource filtering
+- Product filtering
+- Priority filtering
+- Delay filtering
+- Search
+
+## Production registration
+
+Create an ergonomic data-entry interface.
+
+Fields:
+
+- Reporting date
+- Production order
+- Product
+- Operation
+- Resource
+- Planned quantity
+- Completed quantity
+- Rejected quantity
+- Remaining quantity
+- Delay reason
+- Notes
+
+Validate quantity relationships.
+
+Do not silently accept impossible values.
+
+Allow controlled overrides where justified.
+
+## Execution tracking
+
+Show:
+
+- Planned vs actual
+- Progress
+- Remaining quantity
+- Schedule variance
+- Delay
+- Bottleneck status
+- Resource utilization
+- Operation completion
+
+Calculations must use actual records.
+
+Do not simulate real production updates without explicit user action.
+
+---
+
+# SECTION 12 — PDCA WORKFLOW
+
+Implement a practical PDCA-oriented operational workflow.
+
+Plan:
+Define approved targets, schedules, and baselines.
+
+Do:
+Register actual production and operational activities.
+
+Check:
+Compare actual results against approved plans.
+
+Act:
+Record corrective actions and improvement decisions.
+
+Create a Corrective Action entity containing:
+
+- Action title
+- Description
+- Related product
+- Related operation
+- Related production order
+- Detected issue
+- Root cause
+- Action owner
+- Due date
+- Status
+- Outcome
+
+Do not claim that advanced root-cause analysis or optimization exists.
+
+The objective is to establish a credible foundation for future production monitoring.
+
+---
+
+# SECTION 13 — PERFORMANCE DASHBOARDS
+
+The navigation item must exist.
+
+The page must be implemented.
+
+However, this release must intentionally contain NO dashboard data.
+
+Do not display:
+
+- Fake KPIs
+- Fake charts
+- Demo metrics
+- Placeholder numerical cards
+- Fabricated performance rankings
+
+Create a premium empty state.
+
+Use:
+
+- Elegant illustration or abstract manufacturing visual
+- Clear title
+- Short explanatory text
+- Future analytics availability indicator
+- Optional disabled feature labels
+
+The page should feel intentionally designed rather than unfinished.
+
+---
+
+# SECTION 14 — ENTERPRISE UI/UX DESIGN SYSTEM
+
+Visual excellence is a mandatory acceptance criterion.
+
+The application must NOT resemble:
+
+- Generic Bootstrap admin
+- Default Tailwind dashboard
+- Plain HTML CRUD
+- Basic Excel clone
+- Simple white cards on a gray background
+- A collection of disconnected templates
+
+## Design direction
+
+Create a premium industrial SaaS workspace inspired by advanced manufacturing control systems, modern financial terminals, high-end ERP products, and sophisticated design tools.
+
+Use a coherent visual language.
+
+### Theme
+
+Primary direction:
+
+- Graphite
+- Midnight blue
+- Refined slate
+- Electric blue
+- Teal
+- Carefully controlled accent colors
+
+Provide both Dark Mode and Light Mode.
+
+### Visual principles
+
+- Strong information hierarchy
+- Dense but readable data
+- Sophisticated typography
+- Precise spacing
+- Subtle surface layering
+- Restrained shadows
+- Refined borders
+- Contextual visual emphasis
+- Smooth transitions
+- High-quality icons
+- Professional charts and timelines
+- Consistent interaction states
+
+Avoid excessive glassmorphism.
+
+Avoid excessive gradients.
+
+Avoid glowing everything.
+
+Avoid visual noise.
+
+The system must look expensive and intentional.
+
+## Design tokens
+
+Create a design token system for:
+
+- Color
+- Typography
+- Spacing
+- Radius
+- Border
+- Shadow
+- Motion
+- Z-index
+- Layout
+- Responsive breakpoints
+
+Use reusable components.
+
+## Typography
+
+Support Persian typography.
+
+Use a modern Persian font such as Vazirmatn when available.
+
+Provide a robust fallback stack.
+
+Technical identifiers, formulas, dates, and English labels must render correctly.
+
+## RTL
+
+The primary interface is Persian RTL.
+
+Ensure:
+
+- Correct reading order
+- Correct alignment
+- Correct table behavior
+- Correct form layout
+- Correct drawer positioning
+- Correct numerical display
+- Correct mixed Persian/English rendering
+- Appropriate icon mirroring
+
+Do not blindly reverse every icon.
+
+## Micro-interactions
+
+Implement subtle, meaningful:
+
+- Hover states
+- Focus states
+- Selection states
+- Transitions
+- Drawer animations
+- Loading states
+- Validation feedback
+- Confirmation feedback
+- Contextual actions
+
+No distracting animation.
+
+Respect reduced-motion preferences.
+
+---
+
+# SECTION 15 — ADVANCED UX FEATURES
+
+Implement the following where they materially improve the experience:
+
+- Command palette
+- Global search
+- Contextual actions
+- Keyboard shortcuts
+- Breadcrumbs
+- Contextual inspectors
+- Smart filters
+- Saved views
+- Column visibility
+- Column resizing
+- Sorting
+- Multi-select
+- Bulk actions
+- Inline editing
+- Undo for reversible actions
+- Confirmation dialogs
+- Toast notifications
+- Empty states
+- Skeleton states
+- Error boundaries
+- Form validation
+- Unsaved change indicators
+
+Do not add features merely for visual spectacle.
+
+Every feature must serve a real workflow.
+
+---
+
+# SECTION 16 — DATA GRID QUALITY
+
+The application will contain dense manufacturing information.
+
+The data grid must be professionally implemented.
+
+Support:
+
+- Sticky headers
+- Frozen identity columns
+- Horizontal scrolling
+- Column resizing
+- Sorting
+- Filtering
+- Search
+- Inline editing
+- Keyboard navigation
+- Row selection
+- Column visibility
+- Context menus
+- Responsive behavior
+
+Use virtualization if the dataset size warrants it.
+
+Avoid unnecessarily rendering large numbers of DOM nodes.
+
+Maintain accessible controls.
+
+Do not use color as the only indicator of status.
+
+---
+
+# SECTION 17 — DATA MODEL
+
+Create a normalized and extensible frontend data model.
+
+Recommended entities:
+
+- Product
+- ProductComponent
+- ProductVariant
+- Material
+- BOMItem
+- OperationDefinition
+- Routing
+- RoutingOperation
+- Resource
+- ResourceCapability
+- CapacityProfile
+- Workshop
+- PlanningPeriod
+- Scenario
+- PlannedProduction
+- WeeklyAllocation
+- ProcurementRequirement
+- CapacityRequirement
+- ProductionOrder
+- OperationExecution
+- ActualProduction
+- CorrectiveAction
+- CalculationResult
+
+Use stable unique IDs.
+
+Do not use display names as primary keys.
+
+Do not duplicate the same business entity across scenarios.
+
+Use references.
+
+Distinguish:
+
+- Master data
+- Transactional data
+- Planned values
+- Actual values
+- Calculated values
+- Archived values
+
+Support data integrity validation.
+
+---
+
+# SECTION 18 — IMPORT, EXPORT, AND LOCAL DATA MANAGEMENT
+
+Implement:
+
+- JSON export
+- JSON import
+- CSV export
+- Demo data reset
+- Local data backup
+- Local data restore
+- Schema versioning
+- Import validation
+- Duplicate detection
+- Invalid reference detection
+
+If importing a workbook is implemented, preserve:
+
+- Source worksheet
+- Source cell
+- Original value
+- Original formula where relevant
+
+Never silently discard imported fields.
+
+Provide a clear import summary.
+
+For malformed data, provide actionable validation errors.
+
+---
+
+# SECTION 19 — FUTURE OPTIMIZATION ARCHITECTURE
+
+Do not implement an optimization solver in this release.
+
+However, the system must be architecturally ready for future optimization.
+
+Prepare an Optimization Input Model capable of representing:
+
+- Production demand
+- Production targets
+- Product BOMs
+- Routing
+- Processing times
+- Resource capacities
+- Availability
+- Workshop capabilities
+- Costs
+- Weekly constraints
+- Priorities
+- Procurement restrictions
+- Resource assignments
+
+Future optimization may produce:
+
+- Feasible production quantities
+- Resource allocation
+- Schedule suggestions
+- Capacity balancing
+- Cost-aware plans
+- Bottleneck-aware plans
+- Scenario comparisons
+
+Clearly separate:
+
+- Manual planning
+- Rule-based calculations
+- Optimization recommendations
+
+Never label a heuristic as an optimization solver.
+
+Never imply that a feasible plan has been proven optimal unless an actual solver establishes that result.
+
+---
+
+# SECTION 20 — TECHNICAL QUALITY AND SECURITY
+
+Although the application is frontend-only, follow professional engineering standards.
+
+Implement:
+
+- Input validation
+- Safe DOM rendering
+- No unsafe HTML injection
+- No eval()
+- No dynamically executed user formulas
+- Error handling
+- State consistency
+- Referential integrity checks
+- Schema versioning
+- Modular code
+- Reusable components
+- Clear naming
+- Documentation
+
+Do not rely on browser globals unnecessarily.
+
+Do not silently swallow exceptions.
+
+Display user-friendly errors and preserve diagnostic details for development.
+
+Avoid unnecessary dependencies.
+
+If third-party libraries are used:
+
+- Explain why they are needed
+- Pin versions
+- Avoid unnecessary dependencies
+- Ensure the application can be launched predictably
+- Do not depend on unavailable APIs
+
+If offline operation is required, bundle dependencies locally.
+
+---
+
+# SECTION 21 — TESTING STRATEGY
+
+Testing is mandatory.
+
+## Calculation tests
+
+Test:
+
+- Product quantities
+- Set components
+- Fabric calculations
+- Roll rounding
+- Procurement quantities
+- Material aggregation
+- Accessory requirements
+- Unit conversion
+- Capacity calculations
+- Cost calculations
+- Weekly allocation
+- Scenario comparison
+- Actual production tracking
+
+## Edge cases
+
+Test:
+
+- Zero quantity
+- Missing material
+- Missing resource
+- Zero capacity
+- Invalid unit
+- Fractional quantities
+- Exact integer roll requirement
+- Multiple components
+- Multiple sizes
+- Multiple colors
+- Internal production
+- External production
+- Partial weekly allocation
+- Over-allocation
+- Scenario duplication
+- Invalid imported data
+
+## UI tests
+
+Verify:
+
+- Navigation
+- Forms
+- Search
+- Filters
+- Drawers
+- Dialogs
+- Data grids
+- Gantt
+- Kanban
+- Persistence
+- Import/export
+- Responsive layouts
+- RTL
+
+## Regression tests
+
+After each major implementation phase, run tests.
+
+Do not wait until the entire project is built before testing the calculation engine.
+
+---
+
+# SECTION 22 — EXECUTION PROCESS
+
+You must execute this project in controlled implementation phases.
+
+Do not attempt to generate the entire application as a single enormous code response.
+
+Do not stop after analysis.
+
+Do not stop after a visual prototype.
+
+Do not stop after generating an attractive dashboard.
+
+## Phase 1 — Source Workbook Intelligence
+
+Analyze the actual Excel workbook.
+
+Produce:
+
+- Source field dictionary
+- Formula map
+- Dependency graph
+- Product/component interpretation
+- Input/output classification
+- Calculation specification
+- Assumptions register
+
+## Phase 2 — Architecture
+
+Define:
+
+- Data models
+- State architecture
+- Repository abstraction
+- Calculation architecture
+- Component architecture
+- Navigation architecture
+
+## Phase 3 — Design System
+
+Implement:
+
+- Theme
+- Layout
+- Sidebar
+- Header
+- Navigation
+- Typography
+- Components
+- Responsive behavior
+
+## Phase 4 — Master Data
+
+Implement products, components, BOM, operations, resources, and routing.
+
+## Phase 5 — Calculation Engine
+
+Implement formulas and validation.
+
+Run unit tests.
+
+## Phase 6 — Planning
+
+Implement scenarios, targets, monthly planning, procurement, capacity, and weekly allocation.
+
+## Phase 7 — Gantt
+
+Implement scheduling and resource visualization.
+
+## Phase 8 — Current Operations
+
+Implement production orders, execution records, progress, and PDCA.
+
+## Phase 9 — Performance Dashboards
+
+Implement the intentionally empty workspace.
+
+## Phase 10 — Persistence
+
+Implement IndexedDB, JSON import/export, CSV export, and backup/restore.
+
+## Phase 11 — Integration
+
+Connect all workspaces.
+
+Ensure that master data changes propagate correctly to planning and execution.
+
+## Phase 12 — Quality Assurance
+
+Run tests.
+
+Inspect the actual application.
+
+Fix visual defects.
+
+Fix functional defects.
+
+Fix responsive defects.
+
+Fix formula mismatches.
+
+---
+
+# SECTION 23 — CROSS-MODULE INTEGRATION RULES
+
+The application must behave as ONE coherent system.
+
+Examples:
+
+When a product BOM changes:
+
+- New planning calculations must use the updated BOM.
+- Existing approved plans must preserve their historical snapshot or clearly indicate that their source master data changed.
+- Historical actual production must not be retroactively rewritten.
+
+When a resource capacity changes:
+
+- Future planning feasibility must update.
+- Existing execution records must remain intact.
+
+When a monthly target changes:
+
+- Weekly allocation consistency must be recalculated.
+- Material requirements must update.
+- Capacity requirements must update.
+- Gantt quantities must update.
+- Scenario comparisons must update.
+
+When actual production is recorded:
+
+- Actual progress must update.
+- Remaining quantity must update.
+- Schedule variance must update.
+- Relevant operational status must update.
+
+Do not create duplicated or disconnected calculations.
+
+Use a consistent source of truth.
+
+---
+
+# SECTION 24 — ACCEPTANCE CRITERIA
+
+The application is accepted only if all of the following are satisfied.
+
+### Source correctness
+
+- The specified workbook range was actually inspected.
+- All relevant source headers were mapped.
+- Formula dependencies were analyzed.
+- Source input/output classification is documented.
+- Unresolved assumptions are explicitly disclosed.
+- Important Excel calculations are preserved or documented.
+
+### Application completeness
+
+- Master Data is functional.
+- BOM is functional.
+- OPC is functional.
+- Resource management is functional.
+- Planning is functional.
+- Scenario comparison is functional.
+- Monthly planning is functional.
+- Weekly allocation is functional.
+- Calculation engine is functional.
+- Gantt is interactive.
+- Current Operations is functional.
+- Actual production registration is functional.
+- PDCA actions are functional.
+- Performance Dashboards exists and is intentionally empty.
+
+### Engineering quality
+
+- Modular architecture
+- No backend dependency
+- Persistent browser storage
+- JSON import/export
+- CSV export
+- Validation
+- Error handling
+- Tests
+- Future backend compatibility
+- Future optimization readiness
+
+### UX quality
+
+- Premium design system
+- Persian RTL
+- Responsive interface
+- High-quality data grids
+- Contextual interactions
+- No dead buttons
+- No fake metrics
+- No disconnected screens
+- No generic dashboard appearance
+
+### Final verification
+
+The application must actually run.
+
+Do not merely inspect source code and assume that it works.
+
+If execution and browser inspection tools are available:
+
+- Launch the application
+- Inspect the initial workspace
+- Navigate every primary section
+- Test representative workflows
+- Inspect responsive layouts
+- Fix console errors
+- Fix rendering defects
+- Verify persistence
+- Verify calculations
+
+---
+
+# SECTION 25 — FINAL DELIVERY
+
+Deliver a complete, organized, runnable project.
+
+The final delivery must include:
+
+1. Complete source code
+2. Project directory structure
+3. Local launch instructions
+4. Workbook analysis artifact
+5. Source field mapping
+6. Formula documentation
+7. Assumptions register
+8. Calculation test results
+9. UI verification results
+10. Known limitations
+11. Future backend integration notes
+12. Future optimization integration notes
+
+Do not claim that something has been implemented unless it actually exists.
+
+Do not claim that a test passed unless it was executed.
+
+Do not claim that formulas match Excel unless the comparison was performed.
+
+If something cannot be completed, clearly explain:
+
+- What is missing
+- Why it is missing
+- What is required to complete it
+- Whether the remaining work affects correctness or usability
+
+---
+
+# FINAL INSTRUCTION
+
+Build a sophisticated, integrated, enterprise-grade manufacturing planning workspace.
+
+Think deeply before implementing.
+
+Understand the workbook before designing the data model.
+
+Understand the data model before implementing calculations.
+
+Understand calculations before connecting them to the UI.
+
+Connect every major workspace to the same coherent application state.
+
+Prioritize source fidelity, operational usability, visual excellence, maintainability, and extensibility.
+
+Do not simplify the project into a basic CRUD interface.
+
+Do not deliver a superficial mockup.
+
+Do not fabricate functionality.
+
+Do not abandon complex requirements.
+
+Deliver the most complete, polished, technically credible frontend implementation possible within the available execution environment.
+
+START BY INSPECTING THE ACTUAL WORKBOOK AND ITS FORMULAS.
+
+THEN IMPLEMENT THE APPLICATION.
+
+DO NOT STOP AT THE PLANNING STAGE.

@@ -1,0 +1,12 @@
+{
+  "name": "mp-production-planning-pure-web",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node scripts/build-static.mjs",
+    "preview": "node server.mjs",
+    "test": "node --test js/engine/engine.test.mjs",
+    "lint": "node scripts/check-js.mjs"
+  }
+}
